@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupan — Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Bebas+Neue&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #100e0c;
+    --paper: #f5f2ee;
+    --warm: #f0ebe3;
+    --accent: #c2512a;
+    --accent2: #b8860b;
+    --blue: #3a5a8c;
+    --muted: #888070;
+    --line: #d4cec6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 10rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+  }
+  .hero-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    line-height: 1.7;
+    color: #4a4540;
+    max-width: 480px;
+    margin-bottom: 3rem;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+  .hero-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+  }
+  .hero-year-stamp {
+    position: absolute; bottom: 2rem; right: 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ─── SECTION HEADERS ──────────────────────────────── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .section-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.75;
+    color: #5a5048;
+    max-width: 60ch;
+  }
+
+  /* ─── INDEX / TOC ──────────────────────────────────── */
+  .index-section {
+    padding: 7rem 5rem;
+    border-top: 1px solid var(--line);
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid var(--line);
+  }
+  .index-col { padding: 2.5rem 3rem; }
+  .index-col:first-child { border-right: 1px solid var(--line); }
+  .index-col-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .index-col-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .index-item {
+    display: flex; align-items: baseline; gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .index-item:last-child { border-bottom: none; }
+  .index-item:hover { color: var(--accent); }
+  .index-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    min-width: 2rem;
+  }
+  .index-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    flex: 1;
+  }
+  .index-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── PROJECT SECTIONS ─────────────────────────────── */
+  .project-section {
+    border-top: 1px solid var(--line);
+    padding: 0 0 8rem;
+  }
+  .project-header {
+    padding: 5rem 5rem 4rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .project-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 1;
+    color: var(--line);
+  }
+  .project-header-text {}
+  .project-title-bracket {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .project-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .project-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #5a5048;
+    max-width: 58ch;
+  }
+
+  /* ─── IMAGE BLOCKS ─────────────────────────────────── */
+  .img-full {
+    width: 100%;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .img-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 0 5rem;
+    margin-bottom: 3rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .img-caption::before { content: '→'; color: var(--accent); }
+
+  .caption-block {
+    padding: 1.2rem 5rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .caption-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .caption-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .grid-img-wrap { position: relative; overflow: hidden; }
+  .grid-img-wrap img { width: 100%; display: block; }
+  .grid-caption {
+    padding: 0.8rem 1.5rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+  }
+  .grid-caption-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0;
+    text-transform: none;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .img-accent-bar {
+    height: 3px;
+    margin: 0 5rem 2rem;
+  }
+  .bar-rust { background: var(--accent); }
+  .bar-gold { background: var(--accent2); }
+  .bar-blue { background: var(--blue); }
+  .bar-ink { background: var(--ink); }
+
+  .project-divider {
+    margin: 4rem 5rem;
+    height: 1px;
+    background: var(--line);
+    position: relative;
+  }
+  .project-divider::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 50%; left: 2rem;
+    transform: translateY(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--paper);
+    padding: 0 0.75rem;
+  }
+
+  /* ─── PROFESSIONAL SECTION ─────────────────────────── */
+  .pro-intro {
+    padding: 2rem 5rem 3rem;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .pro-intro-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .pro-intro-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .pro-intro-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #b0a898;
+  }
+
+  .pro-item {
+    margin: 0;
+    background: var(--ink);
+  }
+  .pro-item img { width: 100%; display: block; }
+  .pro-caption {
+    padding: 1rem 2rem 1.5rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .pro-caption-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+  .pro-caption-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #887060;
+  }
+
+  .pro-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--ink);
+    gap: 2px;
+  }
+  .pro-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ink);
+    gap: 2px;
+  }
+
+  /* ─── TECHNICAL DRAWINGS ───────────────────────────── */
+  .tech-section {
+    padding: 5rem 5rem 4rem;
+    background: var(--warm);
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  .tech-item img { width: 100%; display: block; border: 1px solid var(--line); }
+  .tech-caption {
+    padding: 0.8rem 0 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 5rem 3rem;
+    border-top: 3px solid var(--accent);
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #2a2520;
+  }
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #887878;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .footer-right-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .footer-skills {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-skill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid #2a2520;
+    color: #887878;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: #443c38;
+    text-transform: uppercase;
+  }
+
+  /* ─── SCROLL FADE IN ───────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── MOBILE ───────────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 4rem 2rem; }
+    .hero-visual { height: 50vw; }
+    .index-section { padding: 4rem 2rem; }
+    .index-grid { grid-template-columns: 1fr; }
+    .index-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+    .project-header { padding: 3rem 2rem; grid-template-columns: 1fr; }
+    .img-caption { padding: 0 2rem; }
+    .caption-block { padding: 1rem 2rem 2rem; }
+    .img-accent-bar { margin: 0 2rem 2rem; }
+    .project-divider { margin: 3rem 2rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .tech-section, .footer-inner { padding: 3rem 2rem; }
+    .tech-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .pro-intro { grid-template-columns: 1fr; padding: 2rem; }
+    .pro-grid-3 { grid-template-columns: 1fr; }
+    .pro-grid-2 { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    footer { padding: 3rem 2rem; }
+    .section-title { font-size: 2.5rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-logo">Rupan</a>
+  <ul class="nav-links">
+    <li><a href="#academic">Academic</a></li>
+    <li><a href="#professional">Professional</a></li>
+    <li><a href="#technical">Technical</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Portfolio '26 · Selected Works 2022–26</p>
+    <h1 class="hero-name">Rupan</h1>
+    <p class="hero-desc">An architect navigating the intersection of history, community, and built environment — from affordable housing in Knoxville to campus design in Delhi and speculative urban interventions in Chandigarh.</p>
+    <div class="hero-tags">
+      <span class="tag">Architectural Design</span>
+      <span class="tag">Urban Research</span>
+      <span class="tag">3D Visualization</span>
+      <span class="tag">Construction Documents</span>
+      <span class="tag">Master's Thesis</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="images/p03.jpg" alt="Knox Yards - Multi-family housing rendering, Knoxville TN" loading="eager">
+    <div class="hero-year-stamp">'26</div>
+  </div>
+</section>
+
+<!-- INDEX -->
+<section class="index-section" id="index">
+  <div>
+    <p class="section-label">Index</p>
+    <h2 class="section-title">Contents</h2>
+  </div>
+  <div class="index-grid">
+    <div class="index-col">
+      <div class="index-col-label">Academic Work</div>
+      <a class="index-item" href="#knox">
+        <span class="index-num">01</span>
+        <span class="index-name">[K]nox [Y]ards</span>
+        <span class="index-sub">Multi-family Housing</span>
+      </a>
+      <a class="index-item" href="#terra">
+        <span class="index-num">02</span>
+        <span class="index-name">[T]erra [R]edux</span>
+        <span class="index-sub">Master's Thesis</span>
+      </a>
+      <a class="index-item" href="#collective">
+        <span class="index-num">03</span>
+        <span class="index-name">[C]ollective [G]rounds</span>
+        <span class="index-sub">University Campus · Bachelor's Thesis</span>
+      </a>
+      <a class="index-item" href="#mapping">
+        <span class="index-num">04</span>
+        <span class="index-name">[M]apping [F]ragments</span>
+        <span class="index-sub">Urban Narrative, Chattanooga</span>
+      </a>
+      <a class="index-item" href="#spectrum">
+        <span class="index-num">05</span>
+        <span class="index-name">[S]pectrum</span>
+        <span class="index-sub">An Artscape for Neurodiversity</span>
+      </a>
+    </div>
+    <div class="index-col">
+      <div class="index-col-label">Professional Work</div>
+      <a class="index-item" href="#professional">
+        <span class="index-num">06</span>
+        <span class="index-name">Exterior &amp; Interior Renderings</span>
+        <span class="index-sub">Nashville, Franklin, Eagleville, TN</span>
+      </a>
+      <a class="index-item" href="#technical">
+        <span class="index-num">07</span>
+        <span class="index-name">Foundation &amp; Section Details</span>
+        <span class="index-sub">Construction Documentation</span>
+      </a>
+      <a class="index-item" href="#elevations">
+        <span class="index-num">08</span>
+        <span class="index-name">Interior Elevations</span>
+        <span class="index-sub">Closets, Baths, Structural Systems</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ACADEMIC
+═══════════════════════════════════════════════════ -->
+<section id="academic" class="project-section">
+
+  <!-- ── 01 KNOX YARDS ──────────────────────────── -->
+  <div id="knox" style="padding-top:2rem">
+    <div class="project-header reveal">
+      <div class="project-number">01</div>
+      <div class="project-header-text">
+        <div class="project-subtitle">Multi-Family Housing · Knoxville, Tennessee</div>
+        <h2 class="project-title-bracket">[K]nox [Y]ards</h2>
+        <p class="project-desc">
+          The Regas Building (originally Harris Building) has held a strong presence for over a century in downtown Knoxville. Knox Yards revitalizes the neighborhood by cultivating a space that cherishes the exchange of life experiences and the dynamism of cultures. The project occupies the liminal space between past and present — choreographing the lost language of the historic building with the prospect of fabricating community for young families and international students, tying back to the town's rich immigrant history.
+        </p>
+      </div>
+    </div>
+
+    <div class="img-accent-bar bar-rust"></div>
+
+    <img class="img-full reveal" src="images/p04.jpg" alt="Existing Regas Building conditions and original signage, Knoxville TN">
+    <div class="img-caption reveal">Existing Site Conditions — The Regas Building, Downtown Knoxville; Original Regas Sign</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">Site Context & History</div>
+      <div class="caption-text">The Regas Building initially housed an educational institute, a post office, and a drugstore before being transformed into a hotel serving railroad travelers. Its corner placement makes it a catalyst for improving existing district conditions. Diagonal axes provide an opportunity to re-activate streets, interject the old and the young, and engage the public realm.</div>
+    </div>
+
+    <img class="img-full reveal" src="images/p05.jpg" alt="Regas Building timeline from 1896 to present, structural system diagrams">
+    <div class="img-caption reveal">Historical Timeline of the Regas Building (1896–present) · Additions & Subtractions of the Liminal · Hybrid Structural System: Masonry + Timber + Concrete</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">Design Strategy: Additions & Subtractions of the Liminal</div>
+      <div class="caption-text">The design process employs a hybrid structural system of masonry, timber, and concrete — layering the existing Regas fabric with new residential additions. The exploded axonometric reveals the building system from foundation to rooftop terraces, each layer carrying a distinct material and programmatic identity.</div>
+    </div>
+
+    <img class="img-full reveal" src="images/p06.jpg" alt="Hand-drawn sketches of public spaces and design development notes">
+    <div class="img-caption reveal">Design Process — Public Space Explorations & Annotated Working Floor Plan</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">Process: Sketching the Public Realm</div>
+      <div class="caption-text">Three hand-drawn studies explore the quality of public spaces — from a sheltered ground-level arcade to a raised covered walkway connecting old and new building fabric. The annotated working plan records iterative decisions: wall thicknesses, structural alignment, and circulation hierarchies negotiated in real time.</div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="grid-img-wrap">
+        <img src="images/p07.jpg" alt="Site plan showing public space diagram and building model">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Public Space Diagram & Site Proximities</span>
+          Ground-floor activation plan showing new connections between the Regas footprint, adjacent parcels, and the W Magnolia Ave + W Depot Ave corridors.
+        </div>
+      </div>
+      <div class="grid-img-wrap">
+        <img src="images/p08.jpg" alt="Physical model and puncturing the mundane isometric diagram">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Puncturing the Mundane — Massing Diagram</span>
+          Isometric showing how the new residential tower interrupts the existing Regas footprint, injecting verticality and community program into a historically flat urban block.
+        </div>
+      </div>
+    </div>
+
+    <img class="img-full reveal" src="images/p09.jpg" alt="Building section showing all floors and detail of porch/balcony unit">
+    <div class="img-caption reveal">Full Building Section through the Liminal Track · Conversations and the 'Porch' — Unit Section Detail</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">The Liminal Track & The Porch</div>
+      <div class="caption-text">The primary building section reveals the diagonal X-shaped timber framework that forms the heart of the project — a structure that creates shared vertical connections between all residents. The 'Porch' detail section isolates the transitional space between private unit and shared corridor, a threshold designed for chance encounters and community building.</div>
+    </div>
+
+    <img class="img-full reveal" src="images/p10.jpg" alt="Interior renderings of communal spaces and unit isometrics">
+    <div class="img-caption reveal">The 'Interstitial' Meeting Space · The 'Liminal' Track Interior · Unit Types: The Multi & The Micro</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">Interior Life: The Interstitial Meeting & Unit Typologies</div>
+      <div class="caption-text">Two rendered perspectives capture the building's interior character: the Interstitial Meeting features laser-cut brick screens, exposed timber trusses, and a warm material palette that honors Knoxville's industrial heritage. The Liminal Track is a wide shared corridor with tall glazed walls — part hallway, part community garden. Unit typologies range from the Micro (single-occupancy, compact) to the Multi (two-bedroom, family-scale).</div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="grid-img-wrap">
+        <img src="images/p11.jpg" alt="Floor plans: The Courtyard and The Pedway levels">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Floor Plans: The Courtyard & The Pedway</span>
+          Two residential floors at 1/32" = 1'-0", showing the transition from the communal ground courtyard level to the elevated pedway linking the tower to the retained Regas floors.
+        </div>
+      </div>
+      <div class="grid-img-wrap">
+        <img src="images/p12.jpg" alt="Floor plan The Plaza and physical model review">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Floor Plan: The Plaza · Model Review</span>
+          The upper plaza floor steps back to create outdoor terraces, with unit clusters organized around a shared sky-level public space. Review photograph shows the completed physical model at final presentation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-divider" data-label="Academic Project 02"></div>
+
+  <!-- ── 02 TERRA REDUX ──────────────────────────── -->
+  <div id="terra">
+    <div class="project-header reveal">
+      <div class="project-number">02</div>
+      <div class="project-header-text">
+        <div class="project-subtitle">Master's Thesis · Chandigarh, India</div>
+        <h2 class="project-title-bracket">[T]erra [R]edux</h2>
+        <p class="project-desc">
+          Grounded in documentation and investigation of Chandigarh's everyday urban life, this Master's Thesis proposes a speculative intervention informed by observed public activities, patterns of spatial appropriation, and the role of temporary material agents — salvaged wood, crates, and tarps — that shaped space organically without conflicting with the existing built environment. The project reveals the nuanced choreography through which people inhabit, adapt, and appropriate urban space, highlighting the layered complexity of spatial practices shaped by individual and collective agency.
+        </p>
+      </div>
+    </div>
+
+    <div class="img-accent-bar bar-gold"></div>
+
+    <img class="img-full reveal" src="images/p13.jpg" alt="Chandigarh and its negotiated realities - black and white photo with golden grid overlay">
+    <div class="img-caption reveal">Chandigarh and its Negotiated Realities — Documentary photography overlaid with Le Corbusier's planning grid, revealing tensions between formal design intent and lived spatial practice.</div>
+
+    <img class="img-full reveal" src="images/p14.jpg" alt="Research matrix showing Chandigarh's history, planning and everyday life">
+    <div class="img-caption reveal">Comprehensive Research Matrix — Chandigarh's history from Indian Independence (1947) through Le Corbusier's master plan to contemporary everyday life. Right: Appropriation of the Foreign Vision — collage examining Le Corbusier's sculptural legacy at the Capitol Complex.</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">Research Framework: Competing Narratives</div>
+      <div class="caption-text">The research matrix maps five temporal strata — from the political conditions of Partition and the construction workers who built the city, to Le Corbusier's zoning vision, contemporary residential sectors, and the informal markets that have emerged in the green belt. Each column reveals a different agent shaping Chandigarh's spatial identity.</div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="grid-img-wrap">
+        <img src="images/p15.jpg" alt="Collage: Identities that shaped early Chandigarh">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Identities That Shaped Early Chandigarh</span>
+          A surrealist collage assembling Le Corbusier's symbolic sculpture vocabulary — The Open Hand, Modulor figures, Nek Chand's rock garden characters — atop Pierre Jeanneret's furniture, questioning whose identity the city was truly built for.
+        </div>
+      </div>
+      <div class="grid-img-wrap">
+        <img src="images/p15.jpg" alt="Collage: Material Realities of Le Corbusier's Utopia">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Material Realities of Le Corbusier's Utopia</span>
+          Duotone collage juxtaposing the concrete facades of Sector 22's government housing blocks with human-scale activity — fires, vendors, and everyday residents who claim the Corbusian void as their own.
+        </div>
+      </div>
+    </div>
+
+    <img class="img-full reveal" src="images/p16.jpg" alt="Two collages: Le Corbusier Vision Dominance and Material Matrix of Everyday Spaces">
+    <div class="img-caption reveal">Left: Le Corbusier's Vision Dominance — the Capitol Complex looms against a saturated red geometry. Right: Material Matrix of the Everyday Spaces — aerial perspective of Sector 13's market with vendor typologies mapped in vivid yellow.</div>
+
+    <img class="img-full reveal" src="images/p17.jpg" alt="Four images: Everyday contesting its identity series 01-04">
+    <div class="img-caption reveal">Everyday Contesting Its Identity — Series 01–04. Photographic studies of inhabitants reclaiming Chandigarh's planned spaces: rooftop occupation, the endless residential facade, informal tea gatherings, and a lone vendor navigating the sector grid.</div>
+
+    <img class="img-full reveal" src="images/p18.jpg" alt="Speculative drawings: formal city vs informal interventions in vivid blue and gold">
+    <div class="img-caption reveal">Speculative Drawings — Left: The formal capitalist city rendered in cool blue. Right: The proposed informal folly interventions in warm gold, challenging Le Corbusier's master plan through small-scale programmatic insertions.</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">The Speculative Intervention: 13 Follies for Sector 13</div>
+      <div class="caption-text">The proposal replaces the conventional architectural object with a constellation of 13 follies — lightweight, moveable, and culturally specific structures that reflect observed activities: Chai Ghar (tea square), Janj Ghar (event hall), Mandi (farmer's market), Dhyaan Kaksh (prayer hall), Sangeet Samaroh (karaoke house), and Khel Maidan (playground). Each folly is designed as a critique of the top-down planning model through bottom-up spatial negotiation.</div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="grid-img-wrap">
+        <img src="images/p20.jpg" alt="Sector 13 folly arrangement and alter ego speculative rendering">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Sector 13: An Ode to the Everyday</span>
+          Isometric arrangement of 13 programmatic follies on crumpled paper, referencing the informal materiality of the interventions. Right: The Alter Ego — a speculative horizon rendering showing what Chandigarh's skyline might look like if the informal city were given equal architectural ambition.
+        </div>
+      </div>
+      <div class="grid-img-wrap">
+        <img src="images/p19.jpg" alt="Physical models, photo documentation and 3D printed follies">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Research Process & Physical Models</span>
+          Site documentation photographs mounted on timber dowels; concrete casting experiments testing material of the temporary; 3D printed folly models exploring the formal language of each of the 13 program types.
+        </div>
+      </div>
+    </div>
+
+    <img class="img-full reveal" src="images/p21.jpg" alt="Photographs of everyday life in Chandigarh">
+    <div class="img-caption reveal">Photos of the Everyday — Field documentation from Chandigarh: a cobbler at work below a modernist column, a tarp market under a tree, a bicycle chained to a Le Corbusier-era traffic signal, a narrow alley behind Sector 22 housing.</div>
+
+    <img class="img-full reveal" src="images/p22.jpg" alt="Thesis presentation installation and closing statement">
+    <div class="img-caption reveal">Final Thesis Exhibition — Installation view at thesis review showing the complete research corpus: collages, maps, photographs, speculative drawings, and physical models presented as a unified argument for spatial justice in planned cities.</div>
+  </div>
+
+  <div class="project-divider" data-label="Academic Project 03"></div>
+
+  <!-- ── 03 COLLECTIVE GROUNDS ───────────────────── -->
+  <div id="collective">
+    <div class="project-header reveal">
+      <div class="project-number">03</div>
+      <div class="project-header-text">
+        <div class="project-subtitle">Bachelor's Thesis · Dr. Ambedkar University, Delhi, India</div>
+        <h2 class="project-title-bracket">[C]ollective [G]rounds</h2>
+        <p class="project-desc">
+          Envisioned as a forward-looking academic environment, this government-proposed project for Dr. Ambedkar University responds to the evolving needs of education and campus life. The master plan is developed with a focus on adaptable growth, breathable open spaces, and a contemporary approach to campus planning that supports future expansion. The project explores a new campus typology by integrating existing parameters with present-day educational requirements, expressed through an Indian contemporary architectural language that respects the surrounding context.
+        </p>
+      </div>
+    </div>
+
+    <div class="img-accent-bar bar-rust"></div>
+
+    <img class="img-full reveal" src="images/p24.jpg" alt="Campus masterplan showing all blocks, circulation and green spaces">
+    <div class="img-caption reveal">Campus Masterplan — 18-acre site organized around a strong diagonal pedestrian axis. The internal campus is completely pedestrian; vehicular movement is confined to the perimeter. Program includes Admin Block, Academic Blocks ×2, Library, Auditorium Complex, Residential Units (2BHK/3BHK/4BHK), Hostels, and Sports Center.</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">Planning Principles</div>
+      <div class="caption-text">Total site area: 18 acres · Ground coverage: 14,422 sq. m. (30%) · Car parking: 650 spaces · Two-wheelers: 233 · Faculty units: 112 · Green play field: 3,319 sq. m. The diagonal axis acts as the main congregation spine, with connecting zones sprouting perpendicular to create a legible, walkable campus.</div>
+    </div>
+
+    <img class="img-full reveal" src="images/p25.jpg" alt="Aerial view of campus and its surrounding urban context - photorealistic render">
+    <div class="img-caption reveal">Aerial View of the Campus & Surrounding Urban Context — V-Ray rendered aerial showing the university campus integrated into Delhi's dense urban fabric, with clear green buffer zones separating the pedestrian academic core from the city grid.</div>
+
+    <div class="grid-2 reveal">
+      <div class="grid-img-wrap">
+        <img src="images/p26.jpg" alt="Perspective view of campus student housing blocks">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Campus Student Housing — Perspective View</span>
+          The residential cluster features warm sandstone-toned facades with horizontal brise-soleil screens, arranged around a landscaped courtyard that provides natural shade and social space in Delhi's climate.
+        </div>
+      </div>
+      <div class="grid-img-wrap">
+        <img src="images/p27.jpg" alt="Second perspective of student housing towers with colored facades">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Faculty Housing — Color-Differentiated Blocks</span>
+          Faculty housing towers are distinguished by individual color identities — ochre, terracotta, green — referencing the patchwork of Delhi's neighborhood bazaars while maintaining a unified architectural language.
+        </div>
+      </div>
+    </div>
+
+    <img class="img-full reveal" src="images/p28.jpg" alt="Perspective view of campus academic spaces with jali screen facade">
+    <div class="img-caption reveal">Campus Academic Spaces — The academic block's jali-patterned brick screen provides solar shading while referencing traditional Indian architectural lattice work. Vertical green walls climb the interior courtyard facades, creating a biophilic learning environment.</div>
+
+    <img class="img-full reveal" src="images/p29.jpg" alt="Perspective view of campus library with living wall and courtyard">
+    <div class="img-caption reveal">Campus Library — The library's living green wall rises four stories, anchoring the pedestrian spine and providing a bioclimatic buffer against Delhi's heat. The sunken entry courtyard creates a welcoming threshold between the academic street and the reading rooms above.</div>
+  </div>
+
+  <div class="project-divider" data-label="Academic Project 04"></div>
+
+  <!-- ── 04 MAPPING FRAGMENTS ────────────────────── -->
+  <div id="mapping">
+    <div class="project-header reveal">
+      <div class="project-number">04</div>
+      <div class="project-header-text">
+        <div class="project-subtitle">Urban Narrative · Chattanooga, Tennessee</div>
+        <h2 class="project-title-bracket">[M]apping [F]ragments</h2>
+        <p class="project-desc">
+          An attempt to re-imagine the narrative of the film 'Nobody Knows' and translate it into the urban context of Chattanooga, working on carefully selected public spaces of neglect. Each site was designed with its specific shortcomings in mind — under-programmed voids, spaces claimed by unhoused residents, dead-end pedestrian routes. The color red, used across all tonalities, emphasizes the passage of time and the complex emotions the film evokes, threading the disconnected sites into a unified urban experience.
+        </p>
+      </div>
+    </div>
+
+    <div class="img-accent-bar bar-ink"></div>
+
+    <img class="img-full reveal" src="images/p30.jpg" alt="Atmospheric night rendering - boat floating through red structures under full moon">
+    <div class="img-caption reveal">Opening Vision — A boat navigates through tall red architectural follies rising from still water under a full moon. The atmospheric rendering translates the film's themes of abandonment and quiet resilience into a spatial experience along the Tennessee River edge.</div>
+
+    <img class="img-full reveal" src="images/p31.jpg" alt="Derive plan map of Chattanooga showing all fragment sites">
+    <div class="img-caption reveal">Dérive Plan — A comprehensive map of Downtown Chattanooga (drawn in Rhino + Illustrator) showing all selected fragment sites connected by a deliberate walking route, or dérive, threading public spaces of neglect from the riverfront to the urban core.</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">The Dérive: Threading Neglected Spaces</div>
+      <div class="caption-text">Each of the selected sites presents a different condition of urban neglect: an underpass occupied informally, a riverside plaza with no program, a pedestrian path that abruptly dead-ends. The project installs a minimal red intervention at each site — a booth, a wall, a stair — that engages the public while preserving the fragment's existing character.</div>
+    </div>
+
+    <img class="img-full reveal" src="images/p32.jpg" alt="Physical models of fragment interventions in red and natural wood">
+    <div class="img-caption reveal">Physical Models — Six site-specific models document the range of interventions: from the smallest red shelter structure set in dried grass and found branches (evoking the film's forgotten children) to a stepped riverside platform with a landmark anchor building rising from the site's topography.</div>
+  </div>
+
+  <div class="project-divider" data-label="Academic Project 05"></div>
+
+  <!-- ── 05 SPECTRUM ──────────────────────────────── -->
+  <div id="spectrum">
+    <div class="project-header reveal">
+      <div class="project-number">05</div>
+      <div class="project-header-text">
+        <div class="project-subtitle">An Artscape for Neurodiversity · New York City Highline</div>
+        <h2 class="project-title-bracket">[S]pectrum</h2>
+        <p class="project-desc">
+          The project conceives of the artscape as a built environment responsive to neurodiversity. Designing for neurodiversity is challenging — it is not about one condition, difficulty, or difference, but about how different people interact with different spaces in context to the degree of comfort and control they experience. An estimated 15–20% of the world's population exhibits some form of neurodivergence. This project fabricates a series of spaces that act as thresholds between distinct experiential environments, experimenting with degrees of enclosure to create spatial equality.
+        </p>
+      </div>
+    </div>
+
+    <div class="img-accent-bar bar-blue"></div>
+
+    <img class="img-full reveal" src="images/p33.jpg" alt="Public space diagram - exploded axonometric of Spectrum program elements">
+    <div class="img-caption reveal">Public Space Diagram — Exploded axonometric showing the layered program along the Highline: at street level, a Tensile Play Jungle and Performance Theater anchor the project. The stack ascends through Art Gallery floors, Activity Studios, and culminates in an Observation Gallery above the roofline.</div>
+
+    <img class="img-full reveal" src="images/p34.jpg" alt="Form matrix studies and exploded axonometric with major program elements">
+    <div class="img-caption reveal">Left: Form Matrix — A grid of 25 form studies derived from sensory experience mapping, exploring the geometry of enclosure, release, and threshold. Center: Organic plan curves derived from neurodivergent spatial comfort zones. Right: Final Exploded Axonometric with labeled program elements from Restaurant + Gift Shop to Observation Gallery.</div>
+
+    <div class="caption-block reveal">
+      <div class="caption-title">Design Method: From Sensory Map to Form</div>
+      <div class="caption-text">The form-generation process began by mapping sensory comfort zones for different neurodivergent conditions — autism, ADHD, sensory processing disorder — and translating these into spatial gradients of enclosure. The resulting organic plan curves resist the rectilinear grid of the surrounding Chelsea neighborhood, instead flowing between states of containment and openness.</div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="grid-img-wrap">
+        <img src="images/p35.jpg" alt="Floor plans at street, fourth, and sixth levels with rendered exterior view">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Floor Plans & Street-Level Rendering</span>
+          Three floor plans (Street Level, Fourth Level, Sixth Level) show the evolving spatial logic as the building rises. The rendered street-level exterior reveals a column-free transparent ground floor opening onto 25th Street, with red-leafed trees providing seasonal sensory punctuation.
+        </div>
+      </div>
+      <div class="grid-img-wrap">
+        <img src="images/p35.jpg" alt="Physical model views: public rooftop, performance theater entry, interplay of geometries">
+        <div class="grid-caption">
+          <span class="grid-caption-title">Physical Model Details</span>
+          Three model close-ups: the Public Rooftop garden with organic moss forms, the entry to the Performance Theater — a compressed, dark threshold that expands dramatically into the circular performance space — and the Interplay of Geometries where the rectilinear structure meets the biomorphic interior volumes.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PROFESSIONAL
+═══════════════════════════════════════════════════ -->
+<section id="professional">
+  <div class="pro-intro">
+    <div>
+      <div class="pro-intro-sub">Professional Work · 2023–26</div>
+      <div class="pro-intro-title">[P]rofessional [W]orks</div>
+    </div>
+    <div>
+      <p class="pro-intro-text">The following works are part of a series of new construction as well as addition and renovation projects, documented across multiple phases under Mitchell Barnett Architect P.C. Through close collaboration and hands-on participation, the work contributed to aligning design intent with technical execution, while deepening insight into both the client's aspirations and the architect's overarching vision.</p>
+    </div>
+  </div>
+
+  <!-- Nashville / Oakhill Residence -->
+  <div style="background: var(--ink)">
+    <div class="pro-grid-3" style="gap:2px; margin-bottom:2px">
+      <div class="pro-item">
+        <img src="images/p36.jpg" alt="Exterior rendering private residence Oakhill Nashville TN - front view spring">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Private Residence, Oakhill — Front View</div>
+          <div class="pro-caption-sub">Nashville, TN · SketchUp + V-Ray + Gemini</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <img src="images/p37.jpg" alt="Side and rear exterior views Oakhill residence Nashville">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Oakhill Residence — Side Elevation & Rear Yard</div>
+          <div class="pro-caption-sub">Nashville, TN · Exterior Rendering Studies</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <img src="images/p38.jpg" alt="Two more private residence renderings Nashville TN">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Additional Residences — Oakhill</div>
+          <div class="pro-caption-sub">Nashville, TN · French-Tudor & Neoclassical</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pro-grid-2" style="gap:2px; margin-bottom:2px">
+      <div class="pro-item">
+        <img src="images/p39.jpg" alt="Interior rendering of barn in Franklin TN - left view">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Barn Interior — View Toward Stall Row</div>
+          <div class="pro-caption-sub">Franklin, TN · Interior Rendering</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <img src="images/p39.jpg" alt="Interior rendering of barn in Franklin TN - right view">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Barn Interior — View Toward Entry</div>
+          <div class="pro-caption-sub">Franklin, TN · Warm morning light study</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pro-grid-2" style="gap:2px; margin-bottom:2px">
+      <div class="pro-item">
+        <img src="images/p40.jpg" alt="Interior rendering sunroom addition Franklin TN fireplace and garden view">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Sunroom Addition — Fireplace & Garden View</div>
+          <div class="pro-caption-sub">Franklin, TN · Interior Rendering</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <img src="images/p40.jpg" alt="Interior rendering screened porch addition Franklin TN outdoor fireplace">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Screened Porch Addition — Evening Fireplace</div>
+          <div class="pro-caption-sub">Franklin, TN · Outdoor Living Rendering</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pro-grid-2" style="gap:2px; margin-bottom:2px">
+      <div class="pro-item">
+        <img src="images/p41.jpg" alt="Night exterior rendering Nashville private residence with pool">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Residence — Night Exterior with Pool</div>
+          <div class="pro-caption-sub">Nashville, TN · Dusk/Night Rendering</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <img src="images/p41.jpg" alt="Interior rendering private residence Nashville open plan living kitchen">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Open-Plan Living & Kitchen</div>
+          <div class="pro-caption-sub">Nashville, TN · Interior Rendering</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pro-grid-2" style="gap:2px">
+      <div class="pro-item">
+        <img src="images/p44.jpg" alt="Exterior rendering private residence Eagleville TN farmhouse style">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Private Residence — Modern Farmhouse</div>
+          <div class="pro-caption-sub">Eagleville, TN · Exterior Rendering</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <img src="images/p44.jpg" alt="Exterior rendering private residence Chapel Hill TN neoclassical columns">
+        <div class="pro-caption">
+          <div class="pro-caption-title">Private Residence — Neoclassical</div>
+          <div class="pro-caption-sub">Chapel Hill, TN · Exterior Rendering</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     TECHNICAL
+═══════════════════════════════════════════════════ -->
+<section id="technical" class="tech-section">
+  <div>
+    <p class="section-label">Technical Documentation</p>
+    <h2 class="section-title">Construction Details</h2>
+    <p class="section-intro">Detailed construction documents produced under Mitchell Barnett Architect P.C., spanning foundation details, wall sections, structural framing plans, and interior elevations for residential projects across Tennessee.</p>
+  </div>
+
+  <div class="tech-grid reveal">
+    <div class="tech-item">
+      <img src="images/p42.jpg" alt="Foundation details and wall sections">
+      <div class="tech-caption">Retaining Wall Foundation Detail (×2) · Typical Wall Sections (×2) — Showing waterproof membrane, poured concrete foundation wall, rain screen system, Hardi panel cladding, and 2×6 stud framing at 16" o.c.</div>
+    </div>
+    <div class="tech-item">
+      <img src="images/p45.jpg" alt="Heavy timber truss framing plan with isometric views">
+      <div class="tech-caption">Heavy Timber Truss Framing Plan — Plan, front, and section views with detail enlargements for a cathedral-ceiling great room. Isometric views show the full Gothic arch truss system in 10×10 timber columns and 8×10 beams.</div>
+    </div>
+  </div>
+
+  <div class="tech-grid reveal" style="margin-top:2rem">
+    <div class="tech-item">
+      <img src="images/p46.jpg" alt="Franklin TN residence renderings and foundation details">
+      <div class="tech-caption">Franklin Residence — Exterior Renderings (Blue farmhouse + secondary cottage) · Typical Pier Detail · Section Through Concrete Garage Ramp · Section Through Foundation Wall & Front Porch · Typical Crawl Space Well Access Detail</div>
+    </div>
+    <div class="tech-item">
+      <img src="images/p43.jpg" alt="Master closet and shoe closet interior elevations">
+      <div class="tech-caption">Master Closet + Shoe Closet — Partial Floor Plan & Five Interior Elevations at 1/2" = 1'-0". Showing hanging rod layout, open shelving, drawer banks, and shoe closet laundry alcove with washer/dryer stack.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERIOR ELEVATIONS -->
+<section id="elevations" class="project-section" style="padding-bottom:0">
+  <div class="project-header reveal">
+    <div class="project-number">→</div>
+    <div class="project-header-text">
+      <div class="project-subtitle">Interior Elevations · Nashville, TN</div>
+      <h2 class="project-title-bracket">Master Bath</h2>
+      <p class="project-desc">Proposed master bath remodel with sauna, plunge tub, and chiller/heater — five interior elevations and a proposed floor plan documenting the full scope of the renovation.</p>
+    </div>
+  </div>
+
+  <img class="img-full reveal" src="images/p47.jpg" alt="Master bath interior elevations and proposed floor plan with sauna and plunge tub">
+  <div class="img-caption reveal">Master Bath — Proposed Floor Plan (with Sauna, Plunge Tub, Chiller/Heater) · Five Shower Interior Views documenting all walls at 1/2" = 1'-0" · Shoe Closet Interior Elevations</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-name">Rupan</div>
+      <p class="footer-tagline">Architect exploring the intersections of community, history, and the built environment. Graduate of the University of Tennessee, Knoxville. Professional experience at Mitchell Barnett Architect P.C., Nashville, TN.</p>
+    </div>
+    <div>
+      <div class="footer-right-label">Software & Skills</div>
+      <div class="footer-skills">
+        <span class="footer-skill">SketchUp</span>
+        <span class="footer-skill">V-Ray</span>
+        <span class="footer-skill">Rhino</span>
+        <span class="footer-skill">AutoCAD</span>
+        <span class="footer-skill">Revit</span>
+        <span class="footer-skill">Adobe Illustrator</span>
+        <span class="footer-skill">Photoshop</span>
+        <span class="footer-skill">InDesign</span>
+        <span class="footer-skill">Google Gemini</span>
+        <span class="footer-skill">Physical Modeling</span>
+        <span class="footer-skill">Construction Docs</span>
+        <span class="footer-skill">Urban Research</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Rupan · Portfolio — Selected Works 2022–26</div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Staggered delay for grids
+document.querySelectorAll('.grid-2').forEach(grid => {
+  grid.querySelectorAll('.grid-img-wrap').forEach((item, i) => {
+    item.classList.add('reveal');
+    item.style.transitionDelay = `${i * 0.12}s`;
+    observer.observe(item);
+  });
+});
+</script>
+
+</body>
+</html>
